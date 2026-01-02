@@ -1,0 +1,8 @@
+import pygame
+
+def main():
+    print("Hello from asteroids!")
+
+
+Starting Asteroids with pygame version: VERSIONif __name__ == "__main__":
+    main()
