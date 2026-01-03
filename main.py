@@ -41,25 +41,40 @@ def main():
     while running:
         log_state()
 
+        # enables quit button
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
 
+        # fill screen with background colour
         screen.fill("black")
 
+        # update all objects in the game
         updatable.update(dt)
 
-        for object in asteroids:
-            if object.collides_with(player):
+        # check for ateroid / player collisions
+        for a in asteroids:
+            if a.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
 
-        for object in drawable:
-            object.draw(screen)
+        # check for asteroid / shot collisions
+        for a in asteroids:
+            for s in shots:
+                if a.collides_with(s):
+                    log_event("asteroid_shot")
+                    s.kill()
+                    a.kill()
 
+        # draw the current game state
+        for i in drawable:
+            i.draw(screen)
+
+        # show next frame on screen
         pygame.display.flip()
 
+        # update the tick clock
         dt = clock.tick(60) / 1000
 
 
