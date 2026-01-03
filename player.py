@@ -27,7 +27,7 @@ class Player(CircleShape):
     def update(self, dt):
         keys = pygame.key.get_pressed()
         negative_dt = dt * -1
-        self.__shot_cooldown_timer -= dt
+        self.__shot_cooldown_timer = max(0, self.__shot_cooldown_timer - dt)
 
         if keys[pygame.K_a]:
             self.rotate(negative_dt)
